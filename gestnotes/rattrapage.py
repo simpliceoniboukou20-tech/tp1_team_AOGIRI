@@ -25,3 +25,17 @@ def note_apres_rattrapage(note_s1, note_r=None):
     if note_r is not None:
         valider_note(note_r)
     return note_s1
+
+
+
+#...........etape 3............
+def note_apres_rattrapage(note_s1, note_r=None):
+    """Calcule la note finale après une éventuelle session de rattrapage."""
+    valider_note(note_s1)
+    if note_r is not None:
+        valider_note(note_r)
+        if note_s1 >= 10:
+            raise ValueError(
+                "Un étudiant ayant au moins 10 en session 1 ne peut pas passer le rattrapage"
+            )
+    return note_s1
