@@ -3,9 +3,25 @@
 from gestnotes.notes import valider_note
 
 
+#............etape 1............
 
-SEUIL_VALIDATION = 10
+
 def note_apres_rattrapage(note_s1, note_r=None):
 
    "calcul de la note finale apres ratttrapage(eventuellement)"
    return note_s1
+
+
+
+#............etape 2............
+"""Gestion des notes de rattrapage (règle R9 du cahier des charges)."""
+
+from gestnotes.notes import valider_note
+
+
+def note_apres_rattrapage(note_s1, note_r=None):
+    """Calcule la note finale après une éventuelle session de rattrapage."""
+    valider_note(note_s1)
+    if note_r is not None:
+        valider_note(note_r)
+    return note_s1
