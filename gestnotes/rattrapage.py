@@ -39,3 +39,19 @@ def note_apres_rattrapage(note_s1, note_r=None):
                 "Un étudiant ayant au moins 10 en session 1 ne peut pas passer le rattrapage"
             )
     return note_s1
+
+
+
+
+#.............etape 4............
+SEUIL_VALIDATION = 10
+def note_apres_rattrapage(note_s1, note_r=None):
+    valider_note(note_s1)
+    if note_r is None:
+        return note_s1
+    valider_note(note_r)
+    if note_s1 >= SEUIL_VALIDATION:
+        raise ValueError(
+            "Un étudiant ayant au moins 10 en session 1 ne peut pas passer le rattrapage"
+        )
+    return max(note_s1, note_r)
